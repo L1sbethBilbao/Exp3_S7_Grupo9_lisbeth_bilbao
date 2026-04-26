@@ -1,0 +1,24 @@
+Semana 7 — Cómo levantar y probar
+=================================
+
+1) Base de datos (puerto 3307, alineada con application.properties)
+   En esta carpeta (Semana2-CDY2203):
+   docker compose up -d
+
+2) Pruebas unitarias (con MySQL arriba; primer arranque crea tablas y 3 usuarios demo)
+   mvn clean test
+
+3) Backend en marcha
+   mvn spring-boot:run
+   API en http://localhost:8180 (ver server.port en application.properties)
+
+Usuarios de ejemplo (tras el primer inicio con BD vacía):
+- prueba / 123456
+- vetadmin / admin123
+- auxiliar / aux123
+
+Dockerfile.mysql: imagen MySQL para la entrega. El Dockerfile en la raíz (JAR) empaqueta
+la app si se quiere contenedor Java aparte; no sustituye al de la BD.
+
+Nota: la guía nombra SmokeTest.java; en el repo la clase de prueba LoginControllerTest está
+en el archivo LoginControllerTest.java (mismo código, nombre de archivo alineado con la clase).

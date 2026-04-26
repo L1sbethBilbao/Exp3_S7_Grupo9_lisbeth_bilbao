@@ -1,0 +1,12 @@
+# MySQL 8 — entrega actividad Semana 7 (base de datos para el backend)
+# Uso: ver docker-compose.yml o: docker build -f Dockerfile.mysql -t mysql-cdy2203 .
+FROM mysql:8.0
+
+ENV MYSQL_DATABASE=mydatabase
+ENV MYSQL_USER=myuser
+ENV MYSQL_PASSWORD=password
+ENV MYSQL_ROOT_PASSWORD=rootsecret
+
+# La imagen oficial crea la base y el usuario. El esquema (tablas) y datos de demostración
+# los genera la aplicación Spring (JPA + DataInitializer) al conectarse.
+EXPOSE 3306
